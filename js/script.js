@@ -11,6 +11,28 @@ window.onclick = function(event) {
     
 
 };
+const usuariosValidos = {
+    "admin": "Frisquila",
+    "joao": "senhajoao",
+    "maria": "mariasenha"
+};
 
+var loginForm = document.querySelector('#id01 form');
+
+loginForm.addEventListener('submit', function(event) { 
+    event.preventDefault();
+
+    var usuario = loginForm.uname.value.trim();
+    var senha = loginForm.psw.value; 
+
+    
+    if (usuariosValidos.hasOwnProperty(usuario) && usuariosValidos[usuario] === senha) {
+        alert("Sucesso!");
+        modal.style.display = 'none'; 
+        loginForm.reset();
+    } else {
+        alert("Usuário ou senha incorretos :( ");
+    }
+}); 
 
 
